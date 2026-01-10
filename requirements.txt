@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-dotenv
+requests
+psycopg2-binary
+# Pour le pipeline RAG
+langchain-community
+langchain-core
+sentence-transformers
+psycopg2
+langchain-openai
+# Pour pgvector
+pgvector
+sqlalchemy

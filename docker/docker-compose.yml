@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  timescaledb:
+    image: timescale/timescaledb-ha:pg16
+    container_name: timescaledb
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: charielle1
+      POSTGRES_USER: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - timescaledb_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    # Ajout de l'extension pgvector pour le RAG
+    command: ["postgres", "-c", "shared_preload_libraries=vector", "-c", "max_connections=200"]
+
+volumes:
+  timescaledb_data:

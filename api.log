@@ -1,0 +1,21 @@
+INFO:     Will watch for changes in these directories: ['/home/line_charie/Projet STI/TEST_llm']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [40165] using StatReload
+INFO:     Started server process [40167]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+Erreur lors du traitement de la requête: Erreur LLM: 404 Client Error: Not Found for url: https://openrouter.ai/api/v1/chat/completions
+INFO:     127.0.0.1:60008 - "POST /api/v1/chat/1 HTTP/1.1" 500 Internal Server Error
+WARNING:  StatReload detected changes in 'test_llm_call.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [40167]
+INFO:     Started server process [41235]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [41235]
+INFO:     Stopping reloader process [40165]
