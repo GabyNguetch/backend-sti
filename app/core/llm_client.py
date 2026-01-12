@@ -81,3 +81,4 @@ def call_llm_patient(prompt: str) -> str:
 def get_embeddings_model():
     """Retourne le modèle d'embeddings déjà initialisé."""
     return _embeddings_model
+
