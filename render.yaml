@@ -1,11 +1,29 @@
 services:
   - type: web
-    name: sti-rag-backend
-    env: python
+    name: sti-backend
+    runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port 10000
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHON_VERSION
-        value: 3.9.0
-      - key: PORT
-        value: 10000
+        value: 3.13.4
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_URL
+        value: https://openrouter.ai/api/v1
+      - key: MODEL_NAME
+        value: deepseek/deepseek-chat-v3.1
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sti-database
+          property: connectionString
+      - key: TUTOR_SERVICE_URL
+        value: https://tutor-service-v1.onrender.com
+      - key: TUTOR_API_KEY
+        sync: false
+
+databases:
+  - name: sti-database
+    databaseName: sti_db
+    user: sti_user
+    plan: free
